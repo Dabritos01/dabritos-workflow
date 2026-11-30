@@ -2,8 +2,13 @@
 # Docs: https://nikitabobko.github.io/AeroSpace/guide
 # Reload after edits: alt-shift-c  (or `aerospace reload-config`)
 
+config-version = 2
+
 # Start AeroSpace at login.
 start-at-login = true
+
+# Keep workspaces 1-5 alive even when empty.
+persistent-workspaces = ['1', '2', '3', '4', '5']
 
 # Normalization: keep the tree tidy (i3-like behavior).
 enable-normalization-flatten-containers = true
@@ -53,7 +58,7 @@ alt-shift-space = 'layout floating tiling'           # toggle float on focused w
 
 # Workspaces (5).
 alt-1 = 'workspace 1'  # Ghostty
-alt-2 = 'workspace 2'  # Arc
+alt-2 = 'workspace 2'  # Firefox
 alt-3 = 'workspace 3'  # Teams + Spotify
 alt-4 = 'workspace 4'  # Obsidian
 alt-5 = 'workspace 5'  # misc
@@ -94,7 +99,7 @@ if.app-id = 'com.mitchellh.ghostty'
 run = 'move-node-to-workspace 1'
 
 [[on-window-detected]]
-if.app-id = 'company.thebrowser.Browser'
+if.app-id = 'org.mozilla.firefox'
 run = 'move-node-to-workspace 2'
 
 [[on-window-detected]]
