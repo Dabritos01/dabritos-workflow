@@ -20,6 +20,14 @@ vim.opt.splitbelow = true
 vim.opt.cursorline = true
 vim.opt.scrolloff = 8
 vim.opt.updatetime = 250
+vim.opt.undofile = true
+
+-- Reload buffers changed on disk (e.g. by OpenCode)
+vim.api.nvim_create_autocmd({ "FocusGained", "BufEnter", "CursorHold", "TermLeave" }, {
+  callback = function()
+    if vim.fn.getcmdwintype() == "" and vim.bo.buftype == "" then vim.cmd.checktime() end
+  end,
+})
 
 vim.keymap.set("n", "<leader>yp", function()
   local path = vim.fn.expand("%:.")

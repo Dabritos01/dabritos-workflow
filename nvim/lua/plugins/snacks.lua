@@ -112,10 +112,14 @@ return {
     },
     notifier = { enabled = true, timeout = 5000 },
     bigfile = { enabled = true },
+    words = { enabled = true },
   },
   config = function(_, opts)
     require("snacks").setup(opts)
     vim.notify = require("snacks").notifier.notify
+
+    Snacks.toggle.inlay_hints():map("<leader>uh")
+    Snacks.toggle.diagnostics():map("<leader>ud")
 
     -- Show the owning yarn workspace in the winbar for files inside a monorepo
     local ws_group = vim.api.nvim_create_augroup("WorkspaceWinbar", { clear = true })
@@ -312,6 +316,9 @@ return {
     { "gI", function() Snacks.picker.lsp_implementations() end, desc = "Goto Implementation" },
     { "gy", function() Snacks.picker.lsp_type_definitions() end, desc = "Goto Type Definition" },
     { "<leader>ss", function() Snacks.picker.lsp_symbols() end, desc = "LSP Symbols" },
+    { "<leader>sS", function() Snacks.picker.lsp_workspace_symbols() end, desc = "LSP Workspace Symbols" },
+    { "]]", function() Snacks.words.jump(vim.v.count1) end, desc = "Next Reference" },
+    { "[[", function() Snacks.words.jump(-vim.v.count1) end, desc = "Previous Reference" },
 
     -- Yarn workspaces
     {
